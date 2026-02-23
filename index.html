@@ -3,17 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
     <title>Document</title>
 </head>
 <body>
-    <h1>Taller de Programacion</h1>
-    <p>El profesor pregunta a pepito:
-    <br> - Como suena la m con la A?
-    <br> Pepito responde:
-    <br> - Ma
-    <br> Muy bien Pepito. Y si le colocas una tilde?
-    <br> - Matilde
-    </p>
+    <style>
+        .mustache {
+  width: 180px;
+  height: 180px;
+  left: 100px;
+  border-radius: 50%;
+  position: absolute;
+  color: black;
+  box-shadow:
+    150px 240px 0 0 currentColor,
+    300px 240px 0 0 currentColor;
+}
+
+.mustache::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 120px;
+  width: 210px;
+  height: 120px;
+  border-bottom: solid 180px currentColor;
+  border-radius: 0 0 0 100%;
+  transform: rotate(-40deg);
+  transform-origin: right 210px;
+}
+
+.mustache::after {
+  content: "";
+  position: absolute;
+  left: 390px;
+  top: 120px;
+  width: 210px;
+  height: 120px;
+  border-bottom: solid 180px currentColor;
+  border-radius: 0 0 100% 0;
+  transform: rotate(40deg);
+  transform-origin: left 210px;
+}
+
+.eyes {
+      display: flex;
+      gap: 60px; 
+        position: absolute;
+        top: 50px;
+        left: 260px;
+    }
+
+.eye {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background-color: #f4d96c; 
+      border-radius: 80% 12%; 
+      transform: rotate(45deg);
+    }
+
+    .eye.right {
+      border-radius: 12% 80%;
+      transform: rotate(-45deg);
+    }
+
+    
+    .eye::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 95px;
+      background-color: #000;
+      border-radius: 50%;
+    }
+
+    .eye.left::before { transform: translate(-50%, -50%) rotate(-45deg); }
+    .eye.right::before { transform: translate(-50%, -50%) rotate(45deg); }
+
+
+
+    </style>
+    <div class="eyes">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+    </div>
+    <div class="mustache"></div>
 </body>
 </html>
